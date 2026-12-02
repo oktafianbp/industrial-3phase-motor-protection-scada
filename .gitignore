@@ -1,0 +1,26 @@
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies & Build Artifacts
+/vendor/
+/node_modules/
+/.phpunit.cache/
+*.log
+
+# Strict Blocklist: Local Editor & Automation Configs
+.vscode/
+.idea/
+.agents/
+.claude/
+.windsurf/
+.cursor/
+.gemini/
+anti-slop/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+SKILL.md
+skills-lock.json
