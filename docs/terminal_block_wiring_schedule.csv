@@ -1,0 +1,12 @@
+esp32_gpio,header_group,cable_duct,subsystem,destination_terminal,engineering_note
+GPIO 5,Right Header P5 (S),Right LV Duct,MAX31865 SPI CS,CS Pin on MAX31865 RTD Board,3-wire PT100 stator temperature probe
+GPIO 16,Right Header P16 (S),Right LV Duct,UART2 RX (Hardware),TTL-to-RS485 TXD (A+ -> PM2230 Term 22 D1+),9600 bps 8N1 INPUT_PULLUP
+GPIO 17,Right Header P17 (S),Right LV Duct,UART2 TX (Hardware),TTL-to-RS485 RXD (B- -> PM2230 Term 23 D0-),Auto flow control MAX485 transceiver
+GPIO 18,Right Header P18 (S),Right LV Duct,MAX31865 SPI SCK,CLK Pin on MAX31865 RTD Board,Hardware VSPI bus
+GPIO 19,Right Header P19 (S),Right LV Duct,MAX31865 SPI MISO,SDO Pin on MAX31865 RTD Board,3.0 s glitch rejection filter
+GPIO 21,Right Header P21 (S),Right LV Duct,I2C SDA,16x2 Panel LCD PCF8574 SDA,8-page local panel telemetry
+GPIO 22,Right Header P22 (S),Right LV Duct,I2C SCL,16x2 Panel LCD PCF8574 SCL,8-page local panel telemetry
+GPIO 23,Right Header P23 (S),Right LV Duct,MAX31865 SPI MOSI,SDI Pin on MAX31865 RTD Board,Hardware VSPI bus
+GPIO 26,Left Header P26 (S),Left HV/Relay Duct,Contactor Driver,EL817 Optocoupler CH1 -> Fuji SC-N2 A1 Coil,5 kV isolation between 3.3V MCU and 220VAC coil
+GPIO 27,Left Header P27 (S),Left HV/Relay Duct,Panel Buzzer,5V Active Alarm Buzzer S/IO,10 s cycle (5 s ON / 5 s OFF) on trip
+GPIO 32,Left Header P32 (S),Left HV/Relay Duct,Pilot Lamp Relay,EL817 Optocoupler CH2 -> SPDT Green/Red Lamps,Fail-safe NO/NC physical status indication

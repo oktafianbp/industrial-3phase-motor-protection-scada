@@ -1,8 +1,13 @@
 # Industrial 3-Phase 15 kW Compressor Motor Protection & Dual-Core SCADA HMI
 
+[![Protection & Modbus Verification CI](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml)
+[![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#sim-motor-scada)
+
 **Hardware-Isolated Field Protection & Real-Time Telemetry Controller**  
-Author: **Oktafian Bayu Prakosa, S.T.** ([Portfolio](https://bit.ly/oktafianbp-portfolio) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
+Author: **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio & Digital Twin](https://oktafianbp.github.io/#sim-motor-scada) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
 Standards Referenced: **IEC 60947-4-1** (AC-3 Motor Switching), **IEC 62053-21** (Class 1.0 Metering), **IEC 60751** (PT100 RTD), **EIA/TIA-485-A**
+
+![Dual-Core FreeRTOS & EMC Panel Isolation Architecture](docs/diagrams/architecture_dualcore_emc.svg)
 
 ---
 
@@ -14,44 +19,35 @@ Conventional single-loop microcontroller monitors introduce a critical hazard: H
 
 ---
 
-## 2. Dual-Core FreeRTOS Deterministic Architecture
+## 2. Dual-Core FreeRTOS Architecture & 7.0 s DOL Debounce Curve
 
-To guarantee deterministic trip timing regardless of network load, firmware `PROD_PM2230_V19` pins protection and telemetry onto separate physical cores of the ESP32:
+Firmware `PROD_PM2230_V19` pins protection and network HMI workloads onto separate physical ESP32 cores so Wi-Fi stalls can never delay contactor opening, while a **7.0 s** startup validation timer prevents nuisance trips on 180 A DOL startup inrush.
 
-```text
-+-------------------------------+     +------------------------------------+     +-------------------------------+
-|  380 VAC Field Power & Sense  |     |   ESP32 Dual-Core FreeRTOS Node    |     |  Actuation & Triple-Layer HMI |
-|                               |     |                                    |     |                               |
-|  Schneider EasyLogic PM2230   |====>| Core 1: Deterministic Safety Loop  |====>| EL817 Optocoupler Relays (5kV)|
-|  + 3x CT METSECT5MA030 300/5A |RS485| - 500 ms Modbus RTU (Float32)      |GPIO | -> Fuji SC-N2 Contactor (50A) |
-|                               |     | - 5-Param Trip + 7.0 s Debounce    |     | -> Fail-Safe SPDT Pilot Lamps |
-|  MAX31865 + 3-Wire RTD PT100  |====>| - NVS Flash Fault Latch            |====>| Local 16x2 I2C Door LCD       |
-|  Stator Winding Probe (+-0.5C)| SPI | - 8-Page Local Panel LCD           | I2C | + Panel Acoustic Buzzer       |
-|                               |     |                                    |     |                               |
-|  Fuji Electric SC-N2 (AC-3)   |     | Core 0: Async HMI & Cloud Uplink   |====>| Sub-10 ms Local Web SCADA HMI |
-|  18.5 kW Rating (+35% Margin) |     | - Dual-Mode Wi-Fi (STA + SoftAP)   |Wi-Fi| + 2 s ThingsBoard MQTT Stream |
-+-------------------------------+     +------------------------------------+     +-------------------------------+
-```
+![IEC 60947-4-1 Inrush Ride-Through vs 7.0 s Sustained Trip Curve](docs/diagrams/inrush_debounce_curve.svg)
+
+* **Interactive Browser Simulation:** [Launch 3-Phase Motor SCADA & Modbus RTU Digital Twin](https://oktafianbp.github.io/#sim-motor-scada)
 
 ---
 
-## 3. Component Sizing & Industrial Margin Justification
+## 3. Commissioned Hardware Assembly & Wiring Verification
+
+| Microcontroller & Expansion Shield | RS485 Modbus & MAX31865 Sensing | 5 kV Optocoupler Relay Stage |
+| :---: | :---: | :---: |
+| ![ESP32 Shield Assembly](assets/p1_esp32_shield.png) | ![MAX485 RS485 Bus & RTD Interface](assets/p1_max485_rs485.png) | ![EL817 Optocoupler Relay Stage](assets/p1_optocoupler_relays.png) |
 
 | Subsystem | Hardware Selected | Verified Rating | Engineering Rationale |
 | :--- | :--- | :--- | :--- |
-| **Power & Energy Meter** | Schneider EasyLogic PM2220 / PM2230 | 35 to 480 VAC L-L, Class 1.0 (IEC 62053-21), RS485 | True-RMS 3-phase voltage, current, active power, power factor, frequency, and energy |
+| **Power & Energy Meter** | Schneider EasyLogic PM2220 / PM2230 | 35 to 480 VAC L-L, Class 1.0 (IEC 62053-21), RS485 | True-RMS 3-phase voltage, current, active power, power factor, frequency, and 64-bit Wh energy |
 | **Current Transformers** | 3x Schneider METSECT5MA030 | 300/5 A ratio (60x), Class 0.5, 3 kV insulation | Prevents magnetic core saturation during 6x to 7x (180 A) DOL motor startup inrush |
 | **Main Line Contactor** | Fuji Electric SC-N2 | 18.5 kW / 40 A AC-3 (`Ith 60 A`), 220 VAC coil | Provides a **+35% AC-3 switching margin** above the 15 kW compressor shaft load |
 | **Stator Thermal Sensing** | MAX31865 + 3-Wire Platinum PT100 | IEC 60751, +/-0.5 °C accuracy, 3.0 s glitch filter | Compensates lead-wire resistance across panel routing and detects open/shorted RTD faults |
-| **Galvanic & EMC Isolation** | MAX485 + EL817 Optocouplers (5 kV) | EIA/TIA-485-A common tied to PM2230 Term 25 | Isolates 3.3 V MCU logic from 220 VAC contactor coil switching transients |
+| **Galvanic & EMC Isolation** | MAX485 + EL817 Optocouplers (5 kV) | EIA/TIA-485-A common tied to PM2230 Term 25 | Isolates 3.3 V MCU logic from 220 VAC contactor coil switching transients (Right LV / Left HV ducts) |
 
 ---
 
 ## 4. Autonomous 5-Parameter Protection Matrix
 
-Electrical and mechanical overload trips apply a **7.0-second startup debounce window** to ride through normal compressor inrush before de-energizing Contactor K1, activating the panel alarm, and latching the fault code in non-volatile NVS Flash across power cycles.
-
-| Fault Category | Monitored Source | Trip Threshold | NVS Latch Identifier |
+| Fault Category | Monitored Source | Trip Threshold (`7.0 s` Debounce) | NVS Latch Identifier |
 | :--- | :--- | :--- | :--- |
 | **Phase Overcurrent** | PM2230 (`I_R`, `I_S`, `I_T`) | `>= 29.49 A` (115% of `25.64 A` Inom) | `OC-R`, `OC-S`, `OC-T`, `OC-RST` |
 | **Undervoltage Sag** | PM2230 (`V_RS`, `V_ST`, `V_TR`) | `< 342.0 VAC` (380 VAC - 10%) | `UNDERVOLTAGE` |
@@ -62,18 +58,30 @@ Electrical and mechanical overload trips apply a **7.0-second startup debounce w
 
 ---
 
-## 5. Field Commissioning & EMC Layout Features
+## 5. Verification Suite & Repository Layout
 
-* **Modbus RTU IEEE-754 Register Map (9600 bps, 8-N-1, Slave ID 1):** Polls holding registers `3020/3022/3024` (L-L Voltages), `3000/3002/3004` (Phase Currents), `3060` (Total kW), `3084` (PF), `3110` (Hz), and `3204` (Total kWh). Includes runtime Web HMI toggles for 0-based/1-based PDU addressing (`-1 / 0`) and word-order swapping (`ABCD / CDAB`) to speed up multi-meter commissioning.
-* **Physical Low-Voltage / High-Voltage Separation:** Low-voltage buses (`RS485 GPIO 16/17/4`, `SPI GPIO 5/18/19/23`, `I2C GPIO 21/22`) route exclusively along the right cable duct, physically separated from left-duct 220 VAC coil and pilot-lamp relays (`GPIO 25/26/27/32`).
-* **Digital-Twin Pre-Validation:** Control state machines and fault debounce timers were validated in **PlatformIO** and **Wokwi** simulation environments prior to live 380 VAC bench testing.
+Every commit runs deterministic unit tests verifying Modbus RTU CRC-16 frame assembly, IEEE-754 `ABCD/CDAB` decoding, 64-bit Wh energy scaling, 180 A DOL startup ride-through inside `7.0 s`, sustained `>= 29.49 A` trip locking, and NVS manual reset safety interlocks.
 
----
+```text
+industrial-3phase-motor-protection-scada/
+├── .github/workflows/ci.yml              # Automated GitHub Actions unit test workflow
+├── assets/                               # Bench-validated panel hardware photography
+├── docs/
+│   ├── diagrams/                         # Dual-Core EMC architecture & DOL inrush curve SVGs
+│   ├── FMEA_and_IEC60947_sizing.md       # Rated margin sizing and failure mode controls
+│   ├── modbus_pm2230_register_map.csv    # Schneider PM2230 register & word-order table
+│   └── terminal_block_wiring_schedule.csv# ESP32 GPIO and LV/HV cable duct routing schedule
+├── firmware/sistemproteksimotor_pm2230.ino
+├── tools/protection_logic_verifier.py    # Deterministic mirror of PROD_PM2230_V19 trip logic
+├── tests/test_protection_engine.py       # Automated CI verification suite
+└── platformio.ini
+```
 
-## Repository Contents
+### Run Automated Verification Locally
 
-* [`firmware/sistemproteksimotor_pm2230.ino`](firmware/sistemproteksimotor_pm2230.ino): Production dual-core ESP32 firmware (all network credentials replaced with safe configuration placeholders).
-* [`platformio.ini`](platformio.ini): Reproducible PlatformIO build configuration for `esp32dev`.
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## License
 

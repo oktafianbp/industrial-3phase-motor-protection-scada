@@ -1,0 +1,14 @@
+parameter,schneider_register,pdu_0based_offset,word_count,data_type,unit,word_order_default,protection_rule
+I_R (Phase A Current),3000,2999,2,Float32,A,ABCD,Trip >= 29.49 A after 7.0 s debounce
+I_S (Phase B Current),3002,3001,2,Float32,A,ABCD,Trip >= 29.49 A after 7.0 s debounce
+I_T (Phase C Current),3004,3003,2,Float32,A,ABCD,Trip >= 29.49 A after 7.0 s debounce
+I_AVG (Average Current),3010,3009,2,Float32,A,ABCD,Telemetry and current unbalance denominator
+V_RS (Line-to-Line A-B),3020,3019,2,Float32,VAC,ABCD,Trip < 342.0 VAC or > 399.0 VAC after 7.0 s
+V_ST (Line-to-Line B-C),3022,3021,2,Float32,VAC,ABCD,Trip < 342.0 VAC or > 399.0 VAC after 7.0 s
+V_TR (Line-to-Line C-A),3024,3023,2,Float32,VAC,ABCD,Trip < 342.0 VAC or > 399.0 VAC after 7.0 s
+V_RN_S_N_T_N_BASE,3028,3027,6,Float32,VAC,ABCD,Phase-to-neutral voltage diagnostics
+V_LN_AVG,3036,3035,2,Float32,VAC,ABCD,Average line-to-neutral telemetry
+P_TOTAL (Active Power),3060,3059,2,Float32,kW,ABCD,Converted to W; Trip >= 16500 W (16.50 kW)
+PF_TOTAL (Power Factor),3084,3083,2,Float32,-,ABCD,Commissioning power quality telemetry
+FREQ (Grid Frequency),3110,3109,2,Float32,Hz,ABCD,Nominal 50.0 Hz utility frequency
+E_ACTIVE_TOTAL,3204,3203,4,Int64,Wh,Big-Endian 4-Reg,Decoded as kWh = wh / 1000.0

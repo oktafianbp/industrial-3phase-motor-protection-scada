@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" role="img" aria-label="Dual-Core FreeRTOS Motor Protection and EMC Panel Isolation Architecture">
+  <rect width="860" height="230" fill="#FAF8F5" rx="6"/>
+  <text x="20" y="24" font-family="Georgia, Cambria, serif" font-size="14" font-weight="700" fill="#18181B">Fig 1.1: Dual-Core FreeRTOS Protection &amp; EMC Isolation Architecture (Firmware PROD_PM2230_V19)</text>
+
+  <rect x="16" y="38" width="250" height="176" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.2" rx="4"/>
+  <text x="26" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#9A3412">FIELD POWER &amp; SENSING (380 VAC)</text>
+  <rect x="26" y="66" width="230" height="42" fill="#FAF8F5" stroke="#D4D4D8" stroke-width="1" rx="3"/>
+  <text x="34" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">Schneider EasyLogic PM2230</text>
+  <text x="34" y="99" font-family="Consolas, monospace" font-size="10" fill="#52525B">380V L-L + 3x 300/5A CT (Class 0.5)</text>
+
+  <rect x="26" y="114" width="230" height="42" fill="#FAF8F5" stroke="#D4D4D8" stroke-width="1" rx="3"/>
+  <text x="34" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">MAX31865 + 3-Wire RTD PT100</text>
+  <text x="34" y="147" font-family="Consolas, monospace" font-size="10" fill="#52525B">IEC 60751 Winding Probe (+/-0.5 C)</text>
+
+  <rect x="26" y="162" width="230" height="42" fill="#F3EFE6" stroke="#9A3412" stroke-width="1.2" rx="3"/>
+  <text x="34" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#9A3412">Fuji Electric SC-N2 (50A AC-3)</text>
+  <text x="34" y="195" font-family="Consolas, monospace" font-size="10" fill="#18181B">18.5 kW Rating (+35% on 15 kW Motor)</text>
+
+  <rect x="294" y="38" width="290" height="176" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5" rx="4"/>
+  <text x="304" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">ESP32 DUAL-CORE CONTROLLER (EMC SPLIT)</text>
+  <rect x="304" y="66" width="270" height="68" fill="#FAF8F5" stroke="#18181B" stroke-width="1.1" rx="3"/>
+  <text x="312" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">Core 1: Deterministic Safety Task</text>
+  <text x="312" y="99" font-family="Consolas, monospace" font-size="10" fill="#52525B">500ms Modbus RTU RS485 + SPI PT100</text>
+  <text x="312" y="114" font-family="Consolas, monospace" font-size="10" fill="#52525B">5-Param Auto-Trip + 7.0s DOL Debounce</text>
+  <text x="312" y="128" font-family="Consolas, monospace" font-size="10" fill="#52525B">NVS Flash Latch + Right-Duct LV Bus</text>
+
+  <rect x="304" y="142" width="270" height="62" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.2" rx="3"/>
+  <text x="312" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#9A3412">Core 0: Async SCADA &amp; Telemetry Task</text>
+  <text x="312" y="175" font-family="Consolas, monospace" font-size="10" fill="#52525B">&lt;10ms Local Web SCADA (STA + SoftAP)</text>
+  <text x="312" y="191" font-family="Consolas, monospace" font-size="10" fill="#52525B">2s ThingsBoard MQTT + Left-Duct Relays</text>
+
+  <rect x="612" y="38" width="232" height="176" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.2" rx="4"/>
+  <text x="622" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#9A3412">ACTUATION &amp; TRIPLE-LAYER HMI</text>
+  <rect x="622" y="66" width="212" height="42" fill="#FAF8F5" stroke="#D4D4D8" stroke-width="1" rx="3"/>
+  <text x="630" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">EL817 Optocouplers (5 kV)</text>
+  <text x="630" y="99" font-family="Consolas, monospace" font-size="10" fill="#52525B">GPIO 26/27/32 -> 220V Coil &amp; Lamps</text>
+
+  <rect x="622" y="114" width="212" height="42" fill="#FAF8F5" stroke="#D4D4D8" stroke-width="1" rx="3"/>
+  <text x="630" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">16x2 I2C Door LCD + Buzzer</text>
+  <text x="630" y="147" font-family="Consolas, monospace" font-size="10" fill="#52525B">8-Page Panel Display (GPIO 21/22)</text>
+
+  <rect x="622" y="162" width="212" height="42" fill="#F3EFE6" stroke="#9A3412" stroke-width="1.1" rx="3"/>
+  <text x="630" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">Web SCADA HMI &amp; MQTT</text>
+  <text x="630" y="195" font-family="Consolas, monospace" font-size="10" fill="#52525B">Live SLD, Unbalance, Interlock Reset</text>
+
+  <line x1="256" y1="87" x2="304" y2="87" stroke="#18181B" stroke-width="1.6"/>
+  <line x1="256" y1="135" x2="304" y2="108" stroke="#18181B" stroke-width="1.6"/>
+  <line x1="574" y1="90" x2="622" y2="87" stroke="#18181B" stroke-width="1.6"/>
+  <line x1="574" y1="115" x2="622" y2="135" stroke="#18181B" stroke-width="1.6"/>
+  <line x1="574" y1="176" x2="622" y2="183" stroke="#9A3412" stroke-width="1.6"/>
+</svg>
