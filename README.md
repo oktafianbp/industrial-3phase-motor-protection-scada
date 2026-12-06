@@ -118,3 +118,28 @@ flowchart LR
 * **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
 * **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
 
+<!-- DIATAXIS_V7_START -->
+---
+
+## 1. Tutorial (Quickstart)
+
+1. Run `python -m unittest discover -s tests -v` to validate trip matrices (`>= 29.49 A`, `7.0 s` DOL debounce).
+2. Open [Colab 02](https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb) to simulate CT saturation.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb)
+
+## 2. How-To Guides
+
+- Include `firmware/pt100_filter_coeffs.h` (0.25 Hz IIR Butterworth filter) and copy `firmware/secrets.h.example` prior to `pio run`.
+- Verify 5 kV EL817 optocoupler isolation between logic 3.3V and Fuji SC-N2 220 VAC coil.
+
+## 3. Reference
+
+- [C4 Model Architecture Diagram](docs/c4_architecture.svg)
+- `firmware/pt100_filter_coeffs.h` & `docs/motor_trip_envelope.json`
+- `tests/test_protection_engine.py`
+![C4 Model Architecture](docs/c4_architecture.svg)
+
+## 4. Explanation
+
+Pinning real-time Modbus RTU + protection evaluation on ESP32 FreeRTOS Core 1 isolates deterministic `2 Hz` tripping from Core 0 Wi-Fi/WebSocket HMI traffic.
+<!-- DIATAXIS_V7_END -->

@@ -1,0 +1,21 @@
+{
+  "motor_kw": 15.0,
+  "nominal_current_a": 25.64,
+  "trip_threshold_a": 29.49,
+  "debounce_sec": 7.0,
+  "dol_peak_a": 180.0,
+  "max_consec_above_trip_sec": 4.5,
+  "modbus_sample_frame_hex": "01030BB700027609",
+  "decoded_float32_a": 25.64,
+  "pt100_iir_b": [
+    0.09763107,
+    0.19526215,
+    0.09763107
+  ],
+  "pt100_iir_a": [
+    1.0,
+    -0.94280904,
+    0.33333333
+  ],
+  "pt100_glitch_filtered_peak_c": 110.44
+}
