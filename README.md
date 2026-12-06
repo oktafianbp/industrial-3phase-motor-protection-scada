@@ -10,7 +10,7 @@
 [![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-motor-scada)
 
 **Hardware-Isolated Field Protection & Real-Time Telemetry Controller**  
-Author: **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio & Digital Twin](https://oktafianbp.github.io/#sim-motor-scada) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
+Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study](https://oktafianbp.github.io/projects/motor-scada/) · [Zero-Login Lab 02](https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/) · [SCADA Twin](https://oktafianbp.github.io/#sim-motor-scada) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
 Standards Referenced: **IEC 60947-4-1** (AC-3 Motor Switching), **IEC 62053-21** (Class 1.0 Metering), **IEC 60751** (PT100 RTD), **EIA/TIA-485-A**
 
 ![Dual-Core FreeRTOS & EMC Panel Isolation Architecture](docs/diagrams/architecture_dualcore_emc.svg)
