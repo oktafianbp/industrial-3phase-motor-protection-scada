@@ -105,6 +105,13 @@ flowchart LR
   C1 -->|"Shared Atomic Telemetry"| C0["ESP32 Core 0<br/>Web SCADA (<10ms) + MQTT"]
 ```
 
+## Interactive Google Colab Computational Lab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb)
+
+* **Notebook:** [`notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb`](notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb) (15 kW DOL `180 A` inrush simulation, `300/5 A` vs `50/5 A` CT saturation proof, IEC 60947-4-1 `7.0 s` debounce coordination, Schneider PM2230 IEEE-754 Float32 Modbus decoder & Sparkplug B `NDEATH` verifier).
+* **Exported 300 DPI Vector Plot:** [`docs/colab_02_motor_ct_coordination.svg`](docs/colab_02_motor_ct_coordination.svg)
+
 ## Governance, Decisions & Dual-Forge Mirror
 
 * **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
