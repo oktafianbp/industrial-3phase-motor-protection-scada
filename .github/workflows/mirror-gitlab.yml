@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 jobs:
   mirror-gitlab:
     runs-on: ubuntu-latest
@@ -14,12 +17,13 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
         run: |
           if [ -n "${GITLAB_TOKEN:-}" ]; then
+            echo "::add-mask::${GITLAB_TOKEN}"
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "GitLab mirror skipped cleanly until GITLAB_MIRROR_TOKEN secret is set."
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.tok.outputs.enabled == 'true'
         with:
           fetch-depth: 0
@@ -28,4 +32,7 @@ jobs:
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
         run: |
-          git push --force "https://oauth2:${GITLAB_TOKEN}@gitlab.com/oktafianbp/${GITHUB_EVENT_REPOSITORY_NAME}.git" HEAD:refs/heads/main
+          echo "::add-mask::${GITLAB_TOKEN}"
+          AUTH_B64=$(printf "oauth2:%s" "${GITLAB_TOKEN}" | base64 -w 0)
+          echo "::add-mask::${AUTH_B64}"
+          git -c "http.extraheader=Authorization: Basic ${AUTH_B64}" push --force "https://gitlab.com/oktafianbp/${GITHUB_EVENT_REPOSITORY_NAME}.git" HEAD:refs/heads/main
