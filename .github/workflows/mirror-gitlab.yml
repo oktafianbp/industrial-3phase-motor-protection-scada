@@ -6,13 +6,25 @@ on:
 
 jobs:
   mirror-gitlab:
-    if: ${{ secrets.GITLAB_MIRROR_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
+      - name: Check GitLab mirror token availability
+        id: tok
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+        run: |
+          if [ -n "${GITLAB_TOKEN:-}" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "GitLab mirror skipped cleanly until GITLAB_MIRROR_TOKEN secret is set."
+          fi
       - uses: actions/checkout@v4
+        if: steps.tok.outputs.enabled == 'true'
         with:
           fetch-depth: 0
       - name: Push main branch to GitLab Free mirror
+        if: steps.tok.outputs.enabled == 'true'
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
         run: |
