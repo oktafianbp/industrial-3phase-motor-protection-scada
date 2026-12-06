@@ -19,7 +19,7 @@ jobs:
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "GitLab mirror skipped cleanly until GITLAB_MIRROR_TOKEN secret is set."
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.tok.outputs.enabled == 'true'
         with:
           fetch-depth: 0
