@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "15 kW 3-Phase Motor Protection & Dual-Core SCADA Controller"
+message: "If you reference this engineering architecture or verification suite, please cite this metadata."
+authors:
+  - family-names: "Prakosa"
+    given-names: "Oktafian Bayu"
+repository-code: "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada"
+url: "https://oktafianbp.github.io/"
+license: "MIT"
+abstract: "IEC 60947-4-1 industrial compressor motor protection and dual-core FreeRTOS ESP32 Web SCADA architecture with Schneider PM2230 RS485 telemetry and PT100 stator monitoring."

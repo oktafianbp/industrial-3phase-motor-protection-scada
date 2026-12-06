@@ -1,0 +1,19 @@
+name: Mirror to GitLab Dual-Forge
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  mirror-gitlab:
+    if: ${{ secrets.GITLAB_MIRROR_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push main branch to GitLab Free mirror
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+        run: |
+          git push --force "https://oauth2:${GITLAB_TOKEN}@gitlab.com/oktafianbp/${GITHUB_EVENT_REPOSITORY_NAME}.git" HEAD:refs/heads/main

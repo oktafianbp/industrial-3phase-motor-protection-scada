@@ -1,7 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+  <img alt="15 kW 3-Phase Motor Protection & Dual-Core SCADA Controller" src="assets/header-light.svg" width="880">
+</picture>
+
 # Industrial 3-Phase 15 kW Compressor Motor Protection & Dual-Core SCADA HMI
 
 [![Protection & Modbus Verification CI](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml)
-[![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#sim-motor-scada)
+[![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-motor-scada)
 
 **Hardware-Isolated Field Protection & Real-Time Telemetry Controller**  
 Author: **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio & Digital Twin](https://oktafianbp.github.io/#sim-motor-scada) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
@@ -86,3 +92,22 @@ python -m unittest discover -s tests -v
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prakosa, S.T.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  PM["Schneider PM2230<br/>RS485 Modbus (500ms)"] --> C1["ESP32 Core 1<br/>Protection &amp; NVS Latch"]
+  RTD["MAX31865 + 3-Wire PT100"] --> C1
+  C1 -->|"7.0s DOL Debounce"| RL["EL817 5kV Relay -> 50A Contactor"]
+  C1 -->|"Shared Atomic Telemetry"| C0["ESP32 Core 0<br/>Web SCADA (<10ms) + MQTT"]
+```
+
+## Governance, Decisions & Dual-Forge Mirror
+
+* **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
+* **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
+* **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
+

@@ -24,3 +24,5 @@ CLAUDE.md
 GEMINI.md
 SKILL.md
 skills-lock.json
+__pycache__/
+*.pyc
