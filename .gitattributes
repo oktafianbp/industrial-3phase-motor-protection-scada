@@ -1,0 +1,3 @@
+*.ipynb linguist-documentation
+docs/** linguist-documentation
+assets/** linguist-vendored
