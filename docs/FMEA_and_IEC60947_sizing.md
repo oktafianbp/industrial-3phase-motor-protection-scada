@@ -1,7 +1,7 @@
 # Hardware Sizing, IEC Alignment & Failure Mode Analysis (FMEA)
 
 **Target Machine:** 3-Phase Industrial Air Compressor (15 kW / 20 HP, 380 VAC Line-to-Line, 50 Hz)  
-**Firmware Reference:** `PROD_PM2230_V19` (`firmware/sistemproteksimotor_pm2230.ino`)
+**Firmware Reference:** `IEC 60947-4-1` (`firmware/sistemproteksimotor_pm2230.ino`)
 
 ## 1. Rated Current & Protection Margin Sizing
 

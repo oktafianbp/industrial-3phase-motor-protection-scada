@@ -7,7 +7,7 @@
 # Industrial 3-Phase 15 kW Compressor Motor Protection & Dual-Core SCADA HMI
 
 [![Protection & Modbus Verification CI](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml)
-[![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-motor-scada)
+[![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-047857)](https://oktafianbp.github.io/scada/)
 
 **Hardware-Isolated Field Protection & Real-Time Telemetry Controller**  
 Author: **Oktafian Bayu Prakosa, S.T.** ([ISA-101 Control Room (/scada/)](https://oktafianbp.github.io/scada/) · [PLC & Modbus Studio (/plc-studio/)](https://oktafianbp.github.io/plc-studio/) · [Case Study](https://oktafianbp.github.io/projects/motor-scada/) · [Zero-Login Lab 02](https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/) · [ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
@@ -27,11 +27,11 @@ Conventional single-loop microcontroller monitors introduce a critical hazard: H
 
 ## 2. Dual-Core FreeRTOS Architecture & 7.0 s DOL Debounce Curve
 
-Firmware `PROD_PM2230_V19` pins protection and network HMI workloads onto separate physical ESP32 cores so Wi-Fi stalls can never delay contactor opening, while a **7.0 s** startup validation timer prevents nuisance trips on 180 A DOL startup inrush.
+Firmware `IEC 60947-4-1` pins protection and network HMI workloads onto separate physical ESP32 cores so Wi-Fi stalls can never delay contactor opening, while a **7.0 s** startup validation timer prevents nuisance trips on 180 A DOL startup inrush.
 
 ![IEC 60947-4-1 Inrush Ride-Through vs 7.0 s Sustained Trip Curve](docs/diagrams/inrush_debounce_curve.svg)
 
-* **Interactive Browser Simulation:** [Launch 3-Phase Motor SCADA & Modbus RTU Digital Twin](https://oktafianbp.github.io/#sim-motor-scada)
+* **Interactive Browser Simulation:** [Launch 3-Phase Motor SCADA & Modbus RTU Digital Twin](https://oktafianbp.github.io/scada/)
 
 ---
 
@@ -78,7 +78,7 @@ industrial-3phase-motor-protection-scada/
 │   ├── modbus_pm2230_register_map.csv    # Schneider PM2230 register & word-order table
 │   └── terminal_block_wiring_schedule.csv# ESP32 GPIO and LV/HV cable duct routing schedule
 ├── firmware/sistemproteksimotor_pm2230.ino
-├── tools/protection_logic_verifier.py    # Deterministic mirror of PROD_PM2230_V19 trip logic
+├── tools/protection_logic_verifier.py    # Deterministic mirror of IEC 60947-4-1 trip logic
 ├── tests/test_protection_engine.py       # Automated CI verification suite
 └── platformio.ini
 ```
