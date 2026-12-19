@@ -6,7 +6,7 @@
   <text x="26" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#9A3412">FIELD POWER &amp; SENSING (380 VAC)</text>
   <rect x="26" y="66" width="230" height="42" fill="#FAF8F5" stroke="#D4D4D8" stroke-width="1" rx="3"/>
   <text x="34" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">Schneider EasyLogic PM2230</text>
-  <text x="34" y="99" font-family="Consolas, monospace" font-size="10" fill="#52525B">380V L-L + 3x 300/5A CT (Class 0.5)</text>
+  <text x="34" y="99" font-family="Consolas, monospace" font-size="10" fill="#52525B">380V L-L + 3x 300/5 A CT (Class 0.5)</text>
 
   <rect x="26" y="114" width="230" height="42" fill="#FAF8F5" stroke="#D4D4D8" stroke-width="1" rx="3"/>
   <text x="34" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">MAX31865 + 3-Wire RTD PT100</text>
@@ -20,7 +20,7 @@
   <text x="304" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">ESP32 DUAL-CORE CONTROLLER (EMC SPLIT)</text>
   <rect x="304" y="66" width="270" height="68" fill="#FAF8F5" stroke="#18181B" stroke-width="1.1" rx="3"/>
   <text x="312" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#18181B">Core 1: Deterministic Safety Task</text>
-  <text x="312" y="99" font-family="Consolas, monospace" font-size="10" fill="#52525B">500ms Modbus RTU RS485 + SPI PT100</text>
+  <text x="312" y="99" font-family="Consolas, monospace" font-size="10" fill="#52525B">500 ms Modbus RTU RS485 + SPI PT100</text>
   <text x="312" y="114" font-family="Consolas, monospace" font-size="10" fill="#52525B">5-Param Auto-Trip + 7.0s DOL Debounce</text>
   <text x="312" y="128" font-family="Consolas, monospace" font-size="10" fill="#52525B">NVS Flash Latch + Right-Duct LV Bus</text>
 

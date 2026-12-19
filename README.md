@@ -99,7 +99,7 @@ Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prak
 
 ```mermaid
 flowchart LR
-  PM["Schneider PM2230<br/>RS485 Modbus (500ms)"] --> C1["ESP32 Core 1<br/>Protection &amp; NVS Latch"]
+  PM["Schneider PM2230<br/>RS485 Modbus (500 ms)"] --> C1["ESP32 Core 1<br/>Protection &amp; NVS Latch"]
   RTD["MAX31865 + 3-Wire PT100"] --> C1
   C1 -->|"7.0s DOL Debounce"| RL["EL817 5kV Relay -> 50A Contactor"]
   C1 -->|"Shared Atomic Telemetry"| C0["ESP32 Core 0<br/>Web SCADA (<10ms) + MQTT"]
