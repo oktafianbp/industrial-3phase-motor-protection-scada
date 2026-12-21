@@ -1,4 +1,4 @@
-"""Python verification model mirroring PROD_PM2230_V19 Modbus RTU and 5-parameter trip logic."""
+"""Python verification model mirroring v1.0.0-iec60947 Modbus RTU and 5-parameter trip logic."""
 
 from dataclasses import dataclass
 from enum import Enum
@@ -89,7 +89,7 @@ def decode_energy_kwh(regs: tuple[int, int, int, int]) -> float:
 
 
 def evaluate_fault(sample: TelemetrySample, cfg: ThresholdConfig = ThresholdConfig()) -> tuple[bool, str]:
-    """Evaluate 5-parameter trip priority matching PROD_PM2230_V19 firmware."""
+    """Evaluate 5-parameter trip priority matching v1.0.0-iec60947 firmware."""
     vals = (sample.v_rs, sample.v_st, sample.v_tr, sample.i_r, sample.i_s, sample.i_t, sample.power_w, sample.temp_c)
     if any(not math.isfinite(v) for v in vals):
         return True, "INVALID_MEASUREMENT"

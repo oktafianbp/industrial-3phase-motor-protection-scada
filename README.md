@@ -7,11 +7,11 @@
 # Industrial 3-Phase 15 kW Compressor Motor Protection & Dual-Core SCADA HMI
 
 [![Protection & Modbus Verification CI](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/workflows/ci.yml)
-[![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-047857)](https://oktafianbp.github.io/scada/)
+[![Live Digital Twin](https://img.shields.io/badge/Live_Digital_Twin-oktafianbp.github.io-0B5D4E)](https://oktafianbp.github.io/scada/)
 
 **Hardware-Isolated Field Protection & Real-Time Telemetry Controller**  
 Author: **Oktafian Bayu Prakosa, S.T.** ([ISA-101 Control Room (/scada/)](https://oktafianbp.github.io/scada/) · [PLC & Modbus Studio (/plc-studio/)](https://oktafianbp.github.io/plc-studio/) · [Case Study](https://oktafianbp.github.io/projects/motor-scada/) · [Zero-Login Lab 02](https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/) · [ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
-Standards Referenced: **IEC 60947-4-1** (AC-3 Motor Switching), **IEC 62053-21** (Class 1.0 Metering), **IEC 60751** (PT100 RTD), **EIA/TIA-485-A**
+Standards Referenced: **IEC 60947-4-1** (AC-3 Motor Switching), **ISA-101 (IEC 63303)** (High-Performance HMI), **IEC 62053-21** (Class 1.0 Metering), **IEC 60751** (PT100 RTD), **EIA/TIA-485-A**
 
 ![Dual-Core FreeRTOS & EMC Panel Isolation Architecture](docs/diagrams/architecture_dualcore_emc.svg)
 
@@ -101,8 +101,8 @@ Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prak
 flowchart LR
   PM["Schneider PM2230<br/>RS485 Modbus (500 ms)"] --> C1["ESP32 Core 1<br/>Protection &amp; NVS Latch"]
   RTD["MAX31865 + 3-Wire PT100"] --> C1
-  C1 -->|"7.0s DOL Debounce"| RL["EL817 5kV Relay -> 50A Contactor"]
-  C1 -->|"Shared Atomic Telemetry"| C0["ESP32 Core 0<br/>Web SCADA (<10ms) + MQTT"]
+  C1 -->|"7.0 s DOL Debounce"| RL["EL817 5 kV Relay -> Fuji SC-N2 40 A AC-3 (Ith 60 A)"]
+  C1 -->|"Shared Atomic Telemetry"| C0["ESP32 Core 0<br/>Web SCADA (< 10 ms) + MQTT"]
 ```
 
 ## Interactive Google Colab Computational Lab
@@ -121,25 +121,27 @@ flowchart LR
 <!-- DIATAXIS_V7_START -->
 ---
 
-## 1. Tutorial (Quickstart)
+## 6. Documentation Map (Diataxis)
+
+### Tutorial (Quickstart)
 
 1. Run `python -m unittest discover -s tests -v` to validate trip matrices (`>= 29.49 A`, `7.0 s` DOL debounce).
-2. Open [Colab 02](https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb) to simulate CT saturation.
+2. Open [Colab 02](https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb) or [WASM Lab 02](https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/) to simulate CT saturation.
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb)
 
-## 2. How-To Guides
+### How-To Guides
 
 - Include `firmware/pt100_filter_coeffs.h` (0.25 Hz IIR Butterworth filter) and copy `firmware/secrets.h.example` prior to `pio run`.
-- Verify 5 kV EL817 optocoupler isolation between logic 3.3V and Fuji SC-N2 220 VAC coil.
+- Verify `5 kV` EL817 optocoupler isolation between logic `3.3 V` and Fuji SC-N2 `220 VAC` coil (`40 A AC-3`, `Ith 60 A`).
 
-## 3. Reference
+### Reference
 
 - [C4 Model Architecture Diagram](docs/c4_architecture.svg)
 - `firmware/pt100_filter_coeffs.h` & `docs/motor_trip_envelope.json`
 - `tests/test_protection_engine.py`
 ![C4 Model Architecture](docs/c4_architecture.svg)
 
-## 4. Explanation
+### Explanation
 
 Pinning real-time Modbus RTU + protection evaluation on ESP32 FreeRTOS Core 1 isolates deterministic `2 Hz` tripping from Core 0 Wi-Fi/WebSocket HMI traffic.
 <!-- DIATAXIS_V7_END -->

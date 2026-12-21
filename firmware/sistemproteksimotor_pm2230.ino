@@ -66,7 +66,7 @@ namespace UserConfig {
 constexpr const char* PROJECT_TITLE =
     "Sistem Monitoring & Proteksi Motor Induksi 3-Fasa (380 VAC)";
 constexpr const char* FIRMWARE_ID = "MOTOR_PROTECTION_PM2230_FINAL";
-constexpr const char* FIRMWARE_VERSION = "PROD_PM2230_V19";
+constexpr const char* FIRMWARE_VERSION = "v1.0.0-iec60947";
 
 // Kredensial WiFi Fisik Lapangan
 constexpr const char* WIFI_SSID = "YOUR_FACTORY_WIFI_SSID";
@@ -1555,13 +1555,13 @@ static String buildTelemetryJson() {
   return out;
 }
 
-// Web Dashboard HMI Lokal (Mematuhi antislop Mode 1: DURING)
+// Local embedded Web SCADA HMI (served from ESP32 Core 0)
 static const char DASHBOARD_HTML[] PROGMEM = R"HTML(
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SCADA HMI: Sistem Monitoring &amp; Proteksi Motor Induksi 3-Fasa (Schneider PM2230)</title>
   <style>
     :root {
@@ -2148,7 +2148,7 @@ static const char DASHBOARD_HTML[] PROGMEM = R"HTML(
   </div>
 
   <footer>
-    Sistem Monitoring &amp; Proteksi Motor Induksi 3-Fasa (380 VAC) &middot; Schneider Electric EasyLogic PM2230 &middot; Firmware PROD_PM2230_V19
+    Sistem Monitoring &amp; Proteksi Motor Induksi 3-Fasa (380 VAC) &middot; Schneider Electric EasyLogic PM2230 &middot; Firmware v1.0.0-iec60947
   </footer>
 
 </div>
