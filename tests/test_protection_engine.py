@@ -33,10 +33,10 @@ class MotorProtectionVerificationTests(unittest.TestCase):
         self.assertAlmostEqual(decode_float32(s1, s2, word_swap=True), 25.64, places=4)
 
     def test_64bit_energy_decoding_kwh(self):
-        # 18,143,197 Wh = 18,143.197 kWh encoded across 4 big-endian words
-        wh = 18143197
+        # 12,345,678 Wh = 12,345.678 kWh encoded across 4 big-endian words
+        wh = 12345678
         regs = ((wh >> 48) & 0xFFFF, (wh >> 32) & 0xFFFF, (wh >> 16) & 0xFFFF, wh & 0xFFFF)
-        self.assertAlmostEqual(decode_energy_kwh(regs), 18143.197, places=3)
+        self.assertAlmostEqual(decode_energy_kwh(regs), 12345.678, places=3)
 
     def test_dol_startup_inrush_rides_through_within_7_seconds(self):
         fsm = ProtectionStateMachine()

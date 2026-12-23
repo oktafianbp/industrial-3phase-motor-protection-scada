@@ -19,3 +19,24 @@ jobs:
           python-version: '3.12'
       - name: Run Deterministic Motor Protection & Modbus RTU Tests
         run: python -m unittest discover -s tests -v
+
+  compile-firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2
+      - name: Install ESP32 Core & Required Libraries
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli lib install "PubSubClient" "ArduinoJson@6.21.4" "LiquidCrystal I2C" "Adafruit MAX31865 library"
+      - name: Compile ESP32 Motor Protection Firmware
+        run: |
+          mkdir -p /tmp/fw_build/sistemproteksimotor_pm2230
+          cp firmware/sistemproteksimotor_pm2230.ino /tmp/fw_build/sistemproteksimotor_pm2230/
+          [ -f firmware/pt100_filter_coeffs.h ] && cp firmware/pt100_filter_coeffs.h /tmp/fw_build/sistemproteksimotor_pm2230/ || true
+          [ -f firmware/secrets.h.example ] && cp firmware/secrets.h.example /tmp/fw_build/sistemproteksimotor_pm2230/secrets.h || true
+          arduino-cli compile --fqbn esp32:esp32:esp32 /tmp/fw_build/sistemproteksimotor_pm2230
