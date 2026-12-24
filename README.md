@@ -21,7 +21,7 @@ Standards Referenced: **IEC 60947-4-1** (AC-3 Contactor Switching), **ISA-101 (I
 
 Industrial 15 kW (20 HP, 380 VAC line-to-line, 50 Hz) air compressor motors experience phase unbalance, voltage sags, mechanical overload, and stator overheating. Single-loop microcontroller monitors risk delayed trip actuation whenever Wi-Fi reconnection or HTTP serving stalls the main loop.
 
-This prototype pins deterministic protection polling (`500 ms` cadence) and non-volatile fault latching (`NVS`) onto **ESP32 FreeRTOS Core 1**, while serving the local Web SCADA HMI (`10 ms` handler tick) and MQTT uplink asynchronously on **Core 0**. The public repository retains anonymized reference parameters for NDA compliance.
+This prototype pins `500 ms` protection polling and non-volatile fault latching (`NVS`) onto **ESP32 FreeRTOS Core 1**, while serving the local Web SCADA HMI (`10 ms` handler tick) and MQTT uplink asynchronously on **Core 0**. The public repository retains anonymized reference parameters for NDA compliance.
 
 ---
 
@@ -91,7 +91,7 @@ Interactive wiring and annotated pinout reference (`pinout_01_motor_scada.svg`, 
 
 ### Tutorial (Quickstart)
 
-1. Run deterministic unit tests locally:
+1. Run unit tests locally:
    ```bash
    python -m unittest discover -s tests -v
    ```
@@ -110,7 +110,7 @@ Interactive wiring and annotated pinout reference (`pinout_01_motor_scada.svg`, 
 
 ### Explanation
 
-Separating Core 1 `500 ms` protection evaluation from Core 0 `10 ms` Web HMI traffic guarantees deterministic local trip supervision even under degraded plant Wi-Fi or MQTT outages, while explicit Rev B boundaries document every step required to move from bench prototype to certified panel hardware.
+Separating Core 1 `500 ms` protection evaluation from Core 0 `10 ms` Web HMI traffic keeps local trip supervision responsive even under degraded plant Wi-Fi or MQTT outages, while explicit Rev B boundaries document every step required to move from bench prototype to certified panel hardware.
 
 ## License
 
