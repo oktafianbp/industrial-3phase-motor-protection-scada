@@ -32,13 +32,13 @@ This prototype pins deterministic protection polling (`500 ms` cadence) and non-
 | **Dual-Core FreeRTOS Task Cadence** | **Bench** | Core 0 Web HMI handler tick `10 ms` (`WEB_HANDLER_MS = 10UL`); Core 1 Modbus + PT100 poll `500 ms` (`SENSOR_POLL_MS = 500UL`); sustained fault latch `7.0 s` (`FAULT_VALIDATION_MS = 7000UL`) |
 | **As-Built Firmware Trip Constants** | **Bench / Automated CI** | As-built prototype: `I_nom = 25.64 A`, overcurrent pickup `>= 29.49 A` (`115%`), active power overload `>= 16.50 kW`, undervoltage `< 342.0 VAC`, overvoltage `> 399.0 VAC`, PT100 overheat `>= 100.0 C` |
 | **Realistic IE3 380 V Reference** | **Engineering Audit** | At `PF = 0.85` and `eta = 0.92`, input power `P_in = 16.30 kW` and `I_nom = 29.14 A` (see Section 5 for Rev B nameplate recalibration) |
-| **180 A DOL Startup Ride-Through (`7.0 s`)** | **Bench / Simulation** | Custom fixed-time `7.0 s` debounce rides through simulated `6x-7x` (`180 A`) exponential startup decay (`<= 4.5 s`); no live compressor oscilloscope capture is published |
+| **180 A DOL Startup Ride-Through (`7.0 s`)** | **Bench (7.0 s) / Simulation (180 A)** | Custom fixed-time `7.0 s` debounce (bench-verified on ESP32) rides through simulated `6x-7x` (`180 A`) exponential startup decay (`<= 4.5 s`); no live compressor oscilloscope capture is published |
 | **300/5 A vs 50/5 A CT Saturation Study** | **Simulation** | Lab 02 models burden-dependent `50/5 A` saturation vs `300/5 A` headroom; steady-state accuracy caveat noted in Section 5 |
 | **Modbus CRC-16, Float32 & Firmware Build** | **Automated CI** | `unittest` verifies CRC-16, `ABCD/CDAB` Float32, 64-bit Wh decoding, and NVS state machine; `arduino-cli` compiles `firmware/sistemproteksimotor_pm2230.ino` for `esp32:esp32:esp32` |
 
 ---
 
-## 3. Arc42 / C4 Architecture, Pinout & Commissioned Bench Hardware
+## 3. Arc42 / C4 Architecture, Pinout & Bench Prototype Hardware
 
 ```mermaid
 flowchart LR
@@ -60,7 +60,7 @@ Interactive wiring and annotated pinout reference (`pinout_01_motor_scada.svg`, 
 
 | Subsystem | Hardware Selected | GPIO / Bus Allocation | Engineering Role |
 | :--- | :--- | :--- | :--- |
-| **Power Meter** | Schneider EasyLogic PM2230 (`METSEPM2230`) | UART2 `GPIO 16` (RX), `GPIO 17` (TX), `9600 8E1` | True-RMS 3-phase V, I, kW, PF, Hz, and 64-bit Wh via Modbus RTU |
+| **Power Meter** | Schneider EasyLogic PM2230 (`METSEPM2230`) | UART2 `GPIO 16` (RX), `GPIO 17` (TX), `9600 8N1` (default, manual Serial `SCAN`) | True-RMS 3-phase V, I, kW, PF, Hz, and 64-bit Wh via Modbus RTU |
 | **Current Transformers** | 3x Schneider `METSECT5MA030` (`300/5 A`, Class 0.5) | Secondary S1/S2 -> PM2230 current inputs | High-headroom inrush measurement (see Section 5 steady-state caveat) |
 | **Main Line Contactor** | Fuji Electric `SC-N2` (`18.5 kW / 40 A AC-3`, `Ith 60 A`) | `GPIO 26` -> `EL817` 5 kV opto relay -> `220 VAC` coil | AC-3 switching stage isolated from `3.3 V` MCU logic |
 | **Stator Thermal RTD** | `MAX31865` + 3-Wire Platinum `PT100` | SPI `CS=5`, `SCK=18`, `MISO=19`, `MOSI=23` | Lead-compensated stator winding sensing (`+/-0.5 C`, `>= 100.0 C` trip) |
